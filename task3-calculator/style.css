@@ -1,0 +1,195 @@
+/* ============================================================
+   Global Reset & Page Background
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ============================================================
+   Calculator Shell
+   ============================================================ */
+.calculator {
+  width: 360px;
+  background: #1a1a2a;
+  border-radius: 28px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ============================================================
+   Display Area
+   ============================================================ */
+.display {
+  background: #0d0d1a;
+  padding: 28px 24px 18px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Running expression (smaller, muted) */
+.expression {
+  font-size: 15px;
+  color: #7a7a9a;
+  min-height: 20px;
+  word-break: break-all;
+  text-align: right;
+  transition: opacity 0.2s;
+}
+
+/* Current value (large, bright) */
+.current {
+  font-size: 48px;
+  font-weight: 300;
+  color: #ffffff;
+  word-break: break-all;
+  text-align: right;
+  line-height: 1.1;
+  transition: font-size 0.15s ease;
+}
+
+/* Shrink font when the number is long */
+.current.small  { font-size: 36px; }
+.current.xsmall { font-size: 26px; }
+
+/* ============================================================
+   Button Grid
+   ============================================================ */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: #111120; /* gap color */
+  padding: 1px;
+}
+
+/* ============================================================
+   Base Button Style
+   ============================================================ */
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  font-size: 22px;
+  font-weight: 400;
+  color: #ffffff;
+  background: #2d2d3f;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background 0.12s ease,
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
+}
+
+/* Hover lift */
+.btn:hover {
+  background: #3a3a52;
+  z-index: 1;
+}
+
+/* Press / active effect — scale down slightly */
+.btn:active {
+  transform: scale(0.93);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================================
+   Button Type Variants
+   ============================================================ */
+
+/* Function buttons: C, +/-, % */
+.btn.func {
+  background: #48486a;
+  font-size: 20px;
+}
+.btn.func:hover { background: #5a5a80; }
+
+/* Operator buttons: ÷ × − + ⌫ */
+.btn.operator {
+  background: #f59e0b;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 26px;
+}
+.btn.operator:hover { background: #fbbf24; }
+.btn.operator:active { background: #d97706; }
+
+/* Equals button */
+.btn.equals {
+  background: linear-gradient(135deg, #f59e0b, #ef6c00);
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.btn.equals:hover {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+}
+.btn.equals:active {
+  background: linear-gradient(135deg, #d97706, #c05500);
+}
+
+/* ============================================================
+   Grid Span Helpers
+   ============================================================ */
+
+/* 0 button spans 2 columns */
+.span-two {
+  grid-column: span 2;
+  justify-content: flex-start;
+  padding-left: 32px;
+  font-size: 24px;
+}
+
+/* Equals button spans all 4 columns */
+.span-four {
+  grid-column: span 4;
+}
+
+/* ============================================================
+   Active Operator Highlight
+   ============================================================ */
+.btn.operator.active-op {
+  background: #ffffff;
+  color: #f59e0b;
+}
+
+/* ============================================================
+   Keyboard Focus Ring (accessibility)
+   ============================================================ */
+.btn:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: -2px;
+  z-index: 2;
+}
+
+/* ============================================================
+   Responsive tweaks for smaller screens
+   ============================================================ */
+@media (max-width: 400px) {
+  .calculator { width: 100vw; border-radius: 0; }
+  .btn { height: 68px; font-size: 20px; }
+  .current { font-size: 40px; }
+}
